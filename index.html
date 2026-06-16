@@ -1,32 +1,77 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telegram PVP Game</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>Minion Slayer</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1 id="greeting">Memuat...</h1>
-        <p>Status: <span id="game-status">Mencari Lawan...</span></p>
-        
-        <div class="board">
-            <div class="cell" data-index="0"></div>
-            <div class="cell" data-index="1"></div>
-            <div class="cell" data-index="2"></div>
-            <div class="cell" data-index="3"></div>
-            <div class="cell" data-index="4"></div>
-            <div class="cell" data-index="5"></div>
-            <div class="cell" data-index="6"></div>
-            <div class="cell" data-index="7"></div>
-            <div class="cell" data-index="8"></div>
-        </div>
-        
-        <button id="main-btn" style="display: none;">Keluar Game</button>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen" class="screen">
+    <h1 class="title-pixel">MINION<br>SLAYER</h1>
+    <p id="loading-text">Memuat data pemain...</p>
+  </div>
+
+  <!-- WELCOME / NAME SETUP (hanya tampil sekali per user) -->
+  <div id="name-screen" class="screen" style="display:none;">
+    <h1 class="title-pixel">MINION<br>SLAYER</h1>
+    <p>Siapa nama minion kamu?</p>
+    <input id="name-input" type="text" maxlength="12" placeholder="Nama Minion">
+    <button id="save-name-btn" class="btn-pixel">MULAI MAIN</button>
+  </div>
+
+  <!-- MAIN MENU -->
+  <div id="menu-screen" class="screen" style="display:none;">
+    <h1 class="title-pixel">MINION<br>SLAYER</h1>
+    <p id="player-greeting">Halo!</p>
+    <div class="stat-box">
+      <p>🏆 High Score: <span id="stat-highscore">0</span></p>
+      <p>🌟 Level Tertinggi: <span id="stat-level">1</span></p>
+      <p>💀 Total Monster Dikalahkan: <span id="stat-kills">0</span></p>
     </div>
-    
-    <script type="module" src="app.js"></script>
+    <button id="play-btn" class="btn-pixel">▶ MAIN</button>
+    <button id="leaderboard-btn" class="btn-pixel btn-secondary">🏆 LEADERBOARD</button>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div id="leaderboard-screen" class="screen" style="display:none;">
+    <h2 class="title-pixel-sm">LEADERBOARD</h2>
+    <div id="leaderboard-list" class="leaderboard-list"></div>
+    <button id="back-from-leaderboard-btn" class="btn-pixel btn-secondary">⬅ KEMBALI</button>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen" style="display:none;">
+    <div id="hud">
+      <div id="hud-hearts"></div>
+      <div id="hud-score">Score: <span id="score-val">0</span></div>
+      <div id="hud-level">Level <span id="level-val">1</span></div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+    <div id="touch-controls">
+      <div id="btn-left" class="touch-btn">◀</div>
+      <div id="btn-right" class="touch-btn">▶</div>
+      <div id="btn-jump" class="touch-btn touch-btn-action">⤒</div>
+      <div id="btn-attack" class="touch-btn touch-btn-action">⚔</div>
+    </div>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="gameover-screen" class="screen" style="display:none;">
+    <h2 class="title-pixel-sm" id="gameover-title">GAME OVER</h2>
+    <p>Score Kamu: <span id="final-score">0</span></p>
+    <p id="new-record-text" style="display:none; color:#ffd54f;">🎉 REKOR BARU!</p>
+    <button id="retry-btn" class="btn-pixel">🔄 MAIN LAGI</button>
+    <button id="menu-back-btn" class="btn-pixel btn-secondary">🏠 MENU UTAMA</button>
+  </div>
+
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="game.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
